@@ -6,25 +6,22 @@ const windowWidth = Dimensions.get("window").width;
 export default function BPMScreen({navigation}) {
   return (
     <View style={styles.container}>
-      {/* TOPO BRANCO COM VOLTA (imagem inclui o texto "Sipdus") */}
+
       <View style={styles.topBar}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
           <Image source={require("../assets/volta.png")} style={styles.backIcon} />
         </TouchableOpacity>
       </View>
 
-      {/* USER CENTRALIZADO */}
       <View style={styles.greetingWhite}>
         <Text style={styles.helloText}>
           <Text style={{ fontWeight: "bold" }}>(User):</Text>
         </Text>
       </View>
 
-      {/* CONTEÚDO PRINCIPAL */}
       <View style={styles.contentContainer}>
         <Text style={styles.title}>Batimentos por minuto:</Text>
 
-        {/* Coração e números lado a lado */}
         <View style={styles.heartRow}>
           <View style={styles.dataBox}>
             <Text style={styles.dataTitle}>Última leitura:</Text>
@@ -70,9 +67,11 @@ export default function BPMScreen({navigation}) {
         </View>
       </View>
 
-      {/* RODAPÉ */}
       <View style={styles.footer}>
-        <TouchableOpacity style={styles.footerItem}>
+        <TouchableOpacity
+          style={styles.footerItem}
+          onPress={() => navigation.navigate("TelaInicial")} // <-- volta à tela inicial
+        >
           <Image
             source={require("../assets/inicio.png")}
             style={styles.footerIconLarge}
@@ -88,7 +87,10 @@ export default function BPMScreen({navigation}) {
           <Text style={styles.footerText}>Serviços</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.footerItem}>
+        <TouchableOpacity
+          style={styles.footerItem}
+            onPress={() => navigation.navigate("ConfiguracoesScreen")}
+          >
           <Image
             source={require("../assets/configuracoes.png")}
             style={styles.footerIcon}
@@ -115,12 +117,11 @@ const styles = StyleSheet.create({
   },
 
   backIcon: {
-    width: 160, // ← aumentei bastante o tamanho
+    width: 160,
     height: 70,
     resizeMode: "contain",
   },
 
-  // USER CENTRALIZADO
   greetingWhite: {
     backgroundColor: "#fff",
     alignItems: "center",

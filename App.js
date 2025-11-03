@@ -7,8 +7,37 @@ import TelaInicial from "./src/TelaInicial";
 import GlicemiaScreen from "./src/Glicemia";
 import BPMScreen from "./src/BPM";
 import OximetriaScreen from "./src/Oximetria";
+import RefeicoesScreen from "./src/Refeicoes";
+import CustomDrawer from './src/CustomDrawer';
+import ConfiguracoesScreen from "./src/Configuracoes";
+import { createDrawerNavigator } from '@react-navigation/drawer';
 
 const Stack = createStackNavigator();
+
+const Drawer = createDrawerNavigator();
+
+function DrawerRoutes() {
+  return (
+    <Drawer.Navigator
+      drawerContent={props => <CustomDrawer {...props} />}
+      screenOptions={{
+        headerShown: false,
+        drawerStyle: {
+          backgroundColor: '#fff',
+          width: 260,
+        },
+      }}
+    >
+      
+      <Drawer.Screen name="TelaInicial" component={TelaInicial} />
+      <Drawer.Screen name="GlicemiaScreen" component={GlicemiaScreen} />
+      <Drawer.Screen name="BPMScreen" component={BPMScreen} />
+      <Drawer.Screen name="OximetriaScreen" component={OximetriaScreen} />
+      <Drawer.Screen name="RefeicoesScreen" component={RefeicoesScreen} />
+      <Drawer.Screen name="ConfiguracoesScreen" component={ConfiguracoesScreen} />
+    </Drawer.Navigator>
+  );
+}
 
 export default function App() {
   return (
@@ -24,9 +53,10 @@ export default function App() {
           component={Cadastro} 
           options={{ headerShown: false }} 
         />
+
         <Stack.Screen 
           name="TelaInicial" 
-          component={TelaInicial} 
+          component={DrawerRoutes} 
           options={{ headerShown: false }} 
         />
         <Stack.Screen 
@@ -42,6 +72,11 @@ export default function App() {
         <Stack.Screen 
           name="OximetriaScreen" 
           component={OximetriaScreen} 
+          options={{ headerShown: false }} 
+        />
+        <Stack.Screen 
+          name="RefeicoesScreen" 
+          component={RefeicoesScreen} 
           options={{ headerShown: false }} 
         />
       </Stack.Navigator>

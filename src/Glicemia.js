@@ -22,7 +22,6 @@ export default function GlicemiaScreen({ navigation }) {
 
       {/* ÁREA AZUL */}
       <View style={styles.blueContainer}>
-        <Text style={styles.titleText}>Glicemia</Text>
         <Text style={styles.subtitleText}>Suas aferições:</Text>
 
         {/* Gráfico */}
@@ -38,10 +37,15 @@ export default function GlicemiaScreen({ navigation }) {
         </View>
       </View>
 
-      {/* RODAPÉ */}
       <View style={styles.footer}>
-        <TouchableOpacity style={styles.footerItem}>
-          <Image source={require("../assets/inicio.png")} style={styles.footerIconLarge} />
+        <TouchableOpacity
+          style={styles.footerItem}
+          onPress={() => navigation.navigate("TelaInicial")} // <-- volta à tela inicial
+        >
+          <Image
+          source={require("../assets/inicio.png")}
+          style={styles.footerIconLarge}
+          />
           <Text style={styles.footerText}>Início</Text>
         </TouchableOpacity>
 
@@ -50,8 +54,14 @@ export default function GlicemiaScreen({ navigation }) {
           <Text style={styles.footerText}>Serviços</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.footerItem}>
-          <Image source={require("../assets/configuracoes.png")} style={styles.footerIcon} />
+        <TouchableOpacity
+          style={styles.footerItem}
+            onPress={() => navigation.navigate("ConfiguracoesScreen")}
+          >
+          <Image
+            source={require("../assets/configuracoes.png")}
+            style={styles.footerIcon}
+          />
           <Text style={styles.footerText}>Config.</Text>
         </TouchableOpacity>
       </View>
@@ -64,8 +74,6 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#fff",
   },
-
-  // TOPO
   topBar: {
     flexDirection: "row",
     alignItems: "center",
@@ -74,56 +82,38 @@ const styles = StyleSheet.create({
     paddingBottom: 10,
     backgroundColor: "#fff",
   },
-
   backIcon: {
     width: 160, // ← aumentei bastante o tamanho
     height: 70,
     resizeMode: "contain",
   },
-
-  // USER CENTRALIZADO
   greetingWhite: {
     backgroundColor: "#fff",
     alignItems: "center",
     paddingVertical: 20,
     marginBottom: 2,
   },
-
   helloText: {
     color: "#000",
     fontSize: 20,
     fontWeight: "bold",
   },
-
-  // ÁREA AZUL
   blueContainer: {
     flex: 1,
     backgroundColor: "#00BCD4",
     borderTopLeftRadius: 25,
     paddingTop: 20,
   },
-
-  titleText: {
-    color: "#000",
-    fontSize: 24,
-    textAlign: "center",
-    fontWeight: "bold",
-    marginBottom: 5,
-  },
-
   subtitleText: {
     color: "#000",
     fontSize: 18,
     textAlign: "center",
     marginBottom: 10,
   },
-
-  // GRÁFICO
   graphContainer: {
     marginTop: 45,
     alignItems: "center",
   },
-
   graphBox: {
     width: windowWidth * 0.9,
     backgroundColor: "#e9f7f8",
@@ -132,7 +122,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     alignItems: "center",
   },
-
   graphPlaceholder: {
     height: 200,
     width: "90%",
@@ -144,12 +133,9 @@ const styles = StyleSheet.create({
     borderColor: "#ccc",
     marginTop: 10,
   },
-
   graphText: {
     color: "#aaa",
   },
-
-  // MÉDIA
   mediaText: {
     fontSize: 18,
     color: "#000",
@@ -157,8 +143,6 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     textAlign: "center",
   },
-
-  // RODAPÉ
   footer: {
     flexDirection: "row",
     justifyContent: "space-around",
@@ -171,25 +155,21 @@ const styles = StyleSheet.create({
     bottom: 0,
     width: "100%",
   },
-
   footerItem: {
     alignItems: "center",
   },
-
   footerIcon: {
     width: 45,
     height: 38,
     marginBottom: 4,
     resizeMode: "contain",
   },
-
   footerIconLarge: {
     width: 52,
     height: 40,
     marginBottom: 4,
     resizeMode: "contain",
   },
-
   footerText: {
     fontSize: 14,
     fontWeight: "600",

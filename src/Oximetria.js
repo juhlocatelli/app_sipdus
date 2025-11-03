@@ -63,12 +63,14 @@ export default function OximetriaScreen({ navigation }) {
         </View>
       </View>
 
-      {/* RODAPÉ */}
       <View style={styles.footer}>
-        <TouchableOpacity style={styles.footerItem}>
+        <TouchableOpacity
+          style={styles.footerItem}
+          onPress={() => navigation.navigate("TelaInicial")} // <-- volta à tela inicial
+        >
           <Image
-            source={require("../assets/inicio.png")}
-            style={styles.footerIconLarge}
+          source={require("../assets/inicio.png")}
+          style={styles.footerIconLarge}
           />
           <Text style={styles.footerText}>Início</Text>
         </TouchableOpacity>
@@ -81,7 +83,10 @@ export default function OximetriaScreen({ navigation }) {
           <Text style={styles.footerText}>Serviços</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.footerItem}>
+        <TouchableOpacity
+          style={styles.footerItem}
+            onPress={() => navigation.navigate("ConfiguracoesScreen")}
+          >
           <Image
             source={require("../assets/configuracoes.png")}
             style={styles.footerIcon}

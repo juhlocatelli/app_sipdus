@@ -1,54 +1,78 @@
-import React from "react";
-import { View, Text, StyleSheet, FlatList, Image, TouchableOpacity } from "react-native";
+import React, { useState } from "react";
+import { View, Text, StyleSheet, FlatList, Image, TouchableOpacity, Alert } from "react-native";
+import 'react-native-gesture-handler';
+
+
 
 const DATA = [
   { id: "1", title: "Glicemia", image: require("../assets/glicemia.png") },
   { id: "2", title: "BPM", image: require("../assets/BPM.png") },
   { id: "3", title: "Oximetria", image: require("../assets/SP02.png") },
   //{ id: "4", title: "Colesterol", image: require("../assets/colesterol.png") },
-  //{ id: "5", title: "Refeições", image: require("../assets/refeicao.png") },
+  { id: "5", title: "Refeições", image: require("../assets/refeicao.png") },
   
 ];
 
 export default function TelaInicial({ navigation }) {
   const renderItem = ({ item }) => (
     <TouchableOpacity
-    style={styles.card}
-    onPress={() => {
-      if (item.title === "Glicemia") {
-        navigation.navigate("GlicemiaScreen");
-      } else if (item.title === "BPM") {
-        navigation.navigate("BPMScreen");
-      } else if (item.title === "Oximetria"){
-        navigation.navigate("OximetriaScreen");
-      }
-    }}
-  >
-    <Image source={item.image} style={styles.cardImage} />
-    <Text style={styles.cardText}>{item.title}</Text>
-  </TouchableOpacity>
+      style={styles.card}
+      onPress={() => {
+        if (item.title === "Glicemia") {
+          navigation.navigate("GlicemiaScreen");
+        } else if (item.title === "BPM") {
+          navigation.navigate("BPMScreen");
+        } else if (item.title === "Oximetria"){
+          navigation.navigate("OximetriaScreen");
+        } else if (item.title === "Refeições"){
+          navigation.navigate("RefeicoesScreen");
+        }
+      }}
+    >
+        <Image source={item.image} style={styles.cardImage} />
+        <Text style={styles.cardText}>{item.title}</Text>
+    </TouchableOpacity>
   );
+  
+  const [notificacoesAtivas, setNotificacoesAtivas] = useState(true);
+  const alternarNotificacoes = () => {
+      const novoEstado = !notificacoesAtivas;
+      setNotificacoesAtivas(novoEstado);
+      Alert.alert(
+        "Notificações",
+        novoEstado ? "Notificações ativadas 🔔" : "Notificações silenciadas 🔕"
+      );
+    };
 
   return (
     <View style={styles.container}>
 
-      {/* TOPO BRANCO COM MENU, LOGO E NOTIFICAÇÃO */}
       <View style={styles.topBar}>
-        <TouchableOpacity>
+        <TouchableOpacity onPress={() => navigation.openDrawer()}>
           <Image source={require("../assets/menu.png")} style={styles.iconLarge} />
         </TouchableOpacity>
         <Text style={styles.logo}></Text>
-        <TouchableOpacity>
-          <Image source={require("../assets/notificacao.png")} style={styles.socialIcon} />
+        
+        <TouchableOpacity onPress={alternarNotificacoes}>
+          <Image
+            source={
+              notificacoesAtivas
+                ? require("../assets/notificacao.png")
+                : require("../assets/notificacao_silenciada.png")
+            }
+            style={
+              notificacoesAtivas
+                ? styles.socialIcon
+                : styles.socialIconSilenciado
+            }
+          />
         </TouchableOpacity>
       </View>
 
-      {/* SAUDAÇÃO (AINDA NO FUNDO BRANCO) */}
       <View style={styles.greetingWhite}>
         <Text style={styles.helloText}>Olá, <Text style={{ fontWeight: 'bold' }}>(User)</Text></Text>
       </View>
 
-      {/* ÁREA AZUL COM OS CARDS */}
       <View style={styles.blueContainer}>
         <Text style={styles.subtitleText}>Suas informações:</Text>
         <FlatList
@@ -60,18 +84,37 @@ export default function TelaInicial({ navigation }) {
         />
       </View>
 
-      {/* RODAPÉ */}
       <View style={styles.footer}>
-        <TouchableOpacity style={styles.footerItem}>
-          <Image source={require("../assets/inicio.png")} style={styles.footerIconLarge} />
+        <TouchableOpacity
+          style={styles.footerItem}
+          onPress={() => navigation.navigate("TelaInicial")}
+        >
+          <Image
+            source={require("../assets/inicio.png")}
+            style={styles.footerIconLarge}
+          />
           <Text style={styles.footerText}>Início</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.footerItem}>
-          <Image source={require("../assets/servicos.png")} style={styles.footerIcon} />
+
+        <TouchableOpacity
+          style={styles.footerItem}
+          onPress={() => navigation.navigate("ServicosScreen")}
+        >
+          <Image
+            source={require("../assets/servicos.png")}
+            style={styles.footerIcon}
+          />
           <Text style={styles.footerText}>Serviços</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.footerItem}>
-          <Image source={require("../assets/configuracoes.png")} style={styles.footerIcon} />
+
+        <TouchableOpacity
+          style={styles.footerItem}
+          onPress={() => navigation.navigate("ConfiguracoesScreen")}
+        >
+          <Image
+            source={require("../assets/configuracoes.png")}
+            style={styles.footerIcon}
+          />
           <Text style={styles.footerText}>Config.</Text>
         </TouchableOpacity>
       </View>
@@ -113,6 +156,13 @@ const styles = StyleSheet.create({
     height: 60,
     resizeMode: "contain",
     marginTop: -90,
+  },
+  socialIconSilenciado: {
+    width: 35,
+    height: 35,
+    resizeMode: "contain",
+    marginTop: -80,
+    marginRight: 10
   },
   greetingWhite: {
     backgroundColor: "#fff",
